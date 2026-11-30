@@ -38,8 +38,8 @@ public class MainWindow extends JFrame {
     public MainWindow() {
         setTitle("BotFlow — Minecraft Load Tester (v1.0)");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(1180, 780);
-        setMinimumSize(new Dimension(1000, 680));
+        setSize(1100, 680);
+        setMinimumSize(new Dimension(1080, 670));
         setLocationRelativeTo(null);
 
         loadAppIcons();
