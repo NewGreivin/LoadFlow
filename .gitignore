@@ -5,6 +5,7 @@ build/
 
 # Build Artifacts & Distribution Packages
 dist/
+test_dist/
 out/
 target/
 *.jar

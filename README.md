@@ -1,8 +1,8 @@
-# ⚡ LoadFlow — Minecraft Load Tester
+# ⚡ BotFlow — Minecraft Load Tester
 
-**LoadFlow** es una plataforma de pruebas de carga y estrés para servidores **Minecraft Java Edition** diseñada como **aplicación de escritorio nativa en Java** con interfaz gráfica moderna en modo oscuro (*FlatLaf Dark*).
+**BotFlow** es una plataforma de pruebas de carga y estrés para servidores **Minecraft Java Edition** diseñada como **aplicación de escritorio nativa en Java** con interfaz gráfica moderna en modo oscuro (*FlatLaf Dark*).
 
-A diferencia de generadores HTTP genéricos (como k6 o JMeter), LoadFlow establece conexiones reales con el protocolo de red de Minecraft, simulando jugadores que se autentican, reciben estado de juego, responden a *keep-alive*, transmiten paquetes de posición y miden la latencia exacta de ida y vuelta (RTT).
+A diferencia de generadores HTTP genéricos (como k6 o JMeter), BotFlow establece conexiones reales con el protocolo de red de Minecraft, simulando jugadores que se autentican, reciben estado de juego, responden a *keep-alive*, transmiten paquetes de posición y miden la latencia exacta de ida y vuelta (RTT).
 
 ---
 
@@ -46,11 +46,11 @@ A diferencia de generadores HTTP genéricos (como k6 o JMeter), LoadFlow estable
 ### Opción 1: Ejecutable Nativo de Windows (.exe) (Recomendada)
 Entra a la carpeta:
 ```
-dist/LoadFlow/LoadFlow.exe
+dist/BotFlow/BotFlow.exe
 ```
 O extrae el paquete portable:
 ```
-dist/LoadFlow-Portable-Windows.zip
+dist/BotFlow-Portable-Windows.zip
 ```
 > **Nota:** Esta versión contiene su propio runtime integrado; funciona en cualquier PC con Windows incluso si no tiene Java instalado.
 
@@ -69,19 +69,27 @@ run.bat
 
 ## 🛠️ Cómo Compilar el Proyecto
 
-Para regenerar el ejecutable nativo `.exe`:
+### 1. Generar el Instalador Profesional de Windows (Recomendado)
+Para compilar la aplicación, correr los tests y empaquetar el instalador `.exe` de forma automática:
+```powershell
+.\build-installer.bat
+```
+El instalador generado se ubicará en:
+`dist/installer/BotFlow-Setup.exe` (aprox. 39 MB, incluye runtime embebido).
+
+### 2. Generar solo el ejecutable nativo `.exe`:
 ```powershell
 .\gradlew.bat packageExe
 ```
 
-Para regenerar el archivo `.jar` ejecutable:
+### 3. Generar solo el archivo `.jar` ejecutable:
 ```powershell
 .\gradlew.bat fatJar
 ```
 El archivo resultante se generará en:  
-`build/libs/LoadFlow-1.0.0-all.jar` (aprox. 6.7 MB).
+`build/libs/BotFlow-1.0.0-all.jar`.
 
-Para ejecutar los tests unitarios:
+### 4. Para ejecutar los tests unitarios:
 ```powershell
 .\gradlew.bat test
 ```
@@ -93,7 +101,7 @@ Para ejecutar los tests unitarios:
 1. **Configuración del Servidor Paper:**
    - Asegúrate de que `server.properties` tenga `online-mode=false`.
    - Verifica el puerto (por defecto `25565`).
-2. **Configuración en LoadFlow:**
+2. **Configuración en BotFlow:**
    - Ve a la pestaña **⚙️ Configuración**.
    - Coloca la IP y puerto de tu servidor Paper.
    - Define el número de bots objetivo (ej. 50 para empezar).
