@@ -69,19 +69,27 @@ run.bat
 
 ## 🛠️ Cómo Compilar el Proyecto
 
-Para regenerar el ejecutable nativo `.exe`:
+### 1. Generar el Instalador Profesional de Windows (Recomendado)
+Para compilar la aplicación, correr los tests y empaquetar el instalador `.exe` de forma automática:
+```powershell
+.\build-installer.bat
+```
+El instalador generado se ubicará en:
+`dist/installer/BotFlow-Setup.exe` (aprox. 39 MB, incluye runtime embebido).
+
+### 2. Generar solo el ejecutable nativo `.exe`:
 ```powershell
 .\gradlew.bat packageExe
 ```
 
-Para regenerar el archivo `.jar` ejecutable:
+### 3. Generar solo el archivo `.jar` ejecutable:
 ```powershell
 .\gradlew.bat fatJar
 ```
 El archivo resultante se generará en:  
-`build/libs/BotFlow-1.0.0-all.jar` (aprox. 6.7 MB).
+`build/libs/BotFlow-1.0.0-all.jar`.
 
-Para ejecutar los tests unitarios:
+### 4. Para ejecutar los tests unitarios:
 ```powershell
 .\gradlew.bat test
 ```

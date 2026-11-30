@@ -191,7 +191,8 @@ public class MainWindow extends JFrame {
     }
 
     private void exportReportDialog() {
-        JFileChooser chooser = new JFileChooser();
+        File defaultDir = javax.swing.filechooser.FileSystemView.getFileSystemView().getDefaultDirectory();
+        JFileChooser chooser = new JFileChooser(defaultDir != null ? defaultDir : new File(System.getProperty("user.home")));
         chooser.setDialogTitle("Selecciona la carpeta para guardar los informes");
         chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
 

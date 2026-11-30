@@ -65,13 +65,22 @@ tasks.register('fatJar', Jar) {
     with jar
 }
 
+def jpackageExecutable() {
+    def javaHome = System.getProperty('java.home')
+    def jpackageInHome = new File(javaHome, 'bin/jpackage.exe')
+    if (jpackageInHome.exists()) return jpackageInHome.absolutePath
+    def candidate = 'C:/Users/Greivin Eliecer A.G/AppData/Local/Programs/Eclipse Adoptium/jdk-17.0.20.101-hotspot/bin/jpackage.exe'
+    if (new File(candidate).exists()) return candidate
+    return 'jpackage'
+}
+
 tasks.register('packageExe', Exec) {
     dependsOn fatJar
     doFirst {
-        delete 'dist'
+        delete 'dist/BotFlow'
     }
     workingDir projectDir
-    commandLine 'C:/Users/Greivin Eliecer A.G/AppData/Local/Programs/Eclipse Adoptium/jdk-17.0.20.101-hotspot/bin/jpackage.exe',
+    commandLine jpackageExecutable(),
             '--type', 'app-image',
             '--name', 'BotFlow',
             '--input', 'build/libs',
