@@ -3,7 +3,7 @@ plugins {
     id 'application'
 }
 
-group = 'com.loadflow'
+group = 'com.botflow'
 version = '1.0.0'
 
 java {
@@ -38,7 +38,7 @@ dependencies {
 }
 
 application {
-    mainClass = 'com.loadflow.LoadFlowApp'
+    mainClass = 'com.botflow.BotFlowApp'
     applicationDefaultJvmArgs = [
         '-XX:+UseG1GC',
         '-XX:+UseStringDeduplication',
@@ -49,14 +49,14 @@ application {
 
 jar {
     manifest {
-        attributes 'Main-Class': 'com.loadflow.LoadFlowApp'
+        attributes 'Main-Class': 'com.botflow.BotFlowApp'
     }
 }
 
 tasks.register('fatJar', Jar) {
     archiveClassifier = 'all'
     manifest {
-        attributes 'Main-Class': 'com.loadflow.LoadFlowApp'
+        attributes 'Main-Class': 'com.botflow.BotFlowApp'
     }
     from {
         configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
@@ -73,10 +73,11 @@ tasks.register('packageExe', Exec) {
     workingDir projectDir
     commandLine 'C:/Users/Greivin Eliecer A.G/AppData/Local/Programs/Eclipse Adoptium/jdk-17.0.20.101-hotspot/bin/jpackage.exe',
             '--type', 'app-image',
-            '--name', 'LoadFlow',
+            '--name', 'BotFlow',
             '--input', 'build/libs',
-            '--main-jar', 'LoadFlow-1.0.0-all.jar',
-            '--main-class', 'com.loadflow.LoadFlowApp',
+            '--main-jar', 'BotFlow-1.0.0-all.jar',
+            '--main-class', 'com.botflow.BotFlowApp',
+            '--icon', 'src/main/resources/icons/app_icon.ico',
             '--java-options', '-XX:+UseG1GC',
             '--java-options', '-XX:+UseStringDeduplication',
             '--java-options', '-Dio.netty.allocator.type=pooled',
